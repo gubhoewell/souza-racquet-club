@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Souza Racquet Club — Arapongas, PR</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:         #07101E;
+      --bg2:        #0D1A2D;
+      --bg3:        #122038;
+      --blue:       #1B3F82;
+      --blue-light: #2A57B0;
+      --orange:     #F47820;
+      --orange-dim: #C45F10;
+      --orange-glow:rgba(244,120,32,0.15);
+      --white:      #F5F7FA;
+      --muted:      #7A90AA;
+      --border:     rgba(244,120,32,0.18);
+      --border-b:   rgba(27,63,130,0.35);
+      --radius:     7px;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--white);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 5%;
+      height: 68px;
+      background: rgba(7,16,30,0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-b);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    /* SVG logo mark inline */
+    .logo-mark {
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
+    }
+
+    .logo-text {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.25rem;
+      letter-spacing: 0.08em;
+      line-height: 1.1;
+    }
+    .logo-text .l1 { color: var(--orange); display: block; }
+    .logo-text .l2 { color: var(--white);  display: block; }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--orange);
+      color: #fff;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 0.76rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 10px 22px;
+      border-radius: var(--radius);
+      transition: background 0.2s, transform 0.15s;
+    }
+    .nav-cta:hover { background: var(--orange-dim); transform: translateY(-1px); }
+
+    /* ── HERO ── */
+    #hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 130px 5% 90px;
+      overflow: hidden;
+    }
+
+    /* Big circle decoration */
+    #hero::after {
+      content: '';
+      position: absolute;
+      right: -120px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 58vw;
+      height: 58vw;
+      max-width: 720px;
+      max-height: 720px;
+      border: 1.5px solid rgba(27,63,130,0.3);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    /* Inner circle */
+    .hero-deco-inner {
+      position: absolute;
+      right: -40px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 44vw;
+      max-width: 560px;
+      aspect-ratio: 1;
+      border: 1.5px solid rgba(244,120,32,0.12);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    /* Court SVG */
+    .hero-court {
+      position: absolute;
+      right: 5%;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 38vw;
+      max-width: 500px;
+      opacity: 0.06;
+      pointer-events: none;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 22px;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      width: 28px; height: 2px;
+      background: var(--orange);
+      border-radius: 2px;
+    }
+
+    #hero h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3.6rem, 8.5vw, 7.8rem);
+      line-height: 0.95;
+      letter-spacing: 0.02em;
+      color: var(--white);
+      max-width: 660px;
+      margin-bottom: 28px;
+    }
+    #hero h1 em {
+      font-style: normal;
+      color: var(--orange);
+    }
+
+    .hero-sub {
+      font-size: 0.97rem;
+      font-weight: 300;
+      color: var(--muted);
+      max-width: 420px;
+      line-height: 1.8;
+      margin-bottom: 44px;
+    }
+
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      background: var(--orange);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 15px 30px;
+      border-radius: var(--radius);
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+    }
+    .btn-primary:hover {
+      background: var(--orange-dim);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(244,120,32,0.35);
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      background: transparent;
+      color: var(--white);
+      font-weight: 600;
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 14px 26px;
+      border: 1px solid rgba(245,247,250,0.2);
+      border-radius: var(--radius);
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .btn-outline:hover { border-color: var(--orange); color: var(--orange); }
+
+    /* ── STATS ── */
+    #stats { padding: 0 5%; margin-bottom: 110px; }
+
+    .stats-inner {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border: 1px solid var(--border-b);
+      border-radius: 10px;
+      background: var(--bg2);
+      overflow: hidden;
+    }
+
+    .stat-item { padding: 40px 32px; }
+    .stat-item + .stat-item { border-left: 1px solid var(--border-b); }
+
+    .stat-number {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3.6rem;
+      color: var(--orange);
+      line-height: 1;
+      letter-spacing: 0.02em;
+    }
+    .stat-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+    .stat-desc {
+      font-size: 0.8rem;
+      color: rgba(245,247,250,0.4);
+      margin-top: 4px;
+    }
+
+    /* ── SECTIONS ── */
+    section { padding: 90px 5%; position: relative; }
+
+    .sec-eyebrow {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .sec-eyebrow::after {
+      content: '';
+      width: 36px; height: 1px;
+      background: var(--orange-dim);
+    }
+
+    .sec-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      letter-spacing: 0.03em;
+      line-height: 1.05;
+      margin-bottom: 48px;
+    }
+    .sec-title span { color: var(--orange); }
+
+    /* ── MODALIDADES ── */
+    #modalidades { background: var(--bg2); }
+
+    .modal-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2px;
+    }
+
+    .modal-card {
+      background: var(--bg3);
+      padding: 48px 38px;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.25s;
+    }
+    .modal-card:hover { background: #162844; }
+
+    .modal-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 3px; height: 0;
+      background: var(--orange);
+      transition: height 0.3s ease;
+    }
+    .modal-card:hover::before { height: 100%; }
+
+    .modal-icon {
+      font-size: 2.4rem;
+      color: var(--orange);
+      margin-bottom: 20px;
+      display: block;
+    }
+    .modal-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.8rem;
+      letter-spacing: 0.05em;
+      color: var(--white);
+      margin-bottom: 12px;
+    }
+    .modal-desc {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+    .modal-bg-num {
+      position: absolute;
+      bottom: -8px; right: 16px;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 8rem;
+      color: rgba(244,120,32,0.04);
+      line-height: 1;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    /* ── PLANOS ── */
+    #planos { background: var(--bg); }
+
+    .planos-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .plano-card {
+      background: var(--bg2);
+      border: 1px solid var(--border-b);
+      border-radius: 10px;
+      padding: 40px 32px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .plano-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 48px rgba(0,0,0,0.5);
+    }
+
+    .plano-card.destaque {
+      border-color: var(--orange);
+      background: linear-gradient(155deg, #1a1508 0%, var(--bg2) 55%);
+      position: relative;
+    }
+    .plano-card.destaque::before {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--orange), var(--blue-light));
+      z-index: -1;
+    }
+
+    .plano-badge {
+      display: inline-block;
+      background: var(--orange);
+      color: #fff;
+      font-size: 0.62rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 4px 14px;
+      border-radius: 100px;
+      margin-bottom: 20px;
+    }
+
+    .plano-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.7rem;
+      letter-spacing: 0.06em;
+      color: var(--white);
+      margin-bottom: 6px;
+    }
+    .plano-desc {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 26px;
+      min-height: 36px;
+    }
+    .plano-price { margin-bottom: 28px; }
+    .plano-price .currency {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--orange);
+      vertical-align: top;
+      line-height: 2.5;
+    }
+    .plano-price .amount {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3.4rem;
+      color: var(--orange);
+      letter-spacing: 0.02em;
+      line-height: 1;
+    }
+    .plano-price .period {
+      font-size: 0.72rem;
+      color: var(--muted);
+      display: block;
+      margin-top: 4px;
+    }
+
+    .plano-features { list-style: none; margin-bottom: 30px; }
+    .plano-features li {
+      font-size: 0.82rem;
+      color: rgba(245,247,250,0.72);
+      padding: 9px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .plano-features li i { color: var(--orange); font-size: 1rem; flex-shrink: 0; }
+
+    .plano-cta {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      padding: 13px;
+      border-radius: var(--radius);
+      font-weight: 700;
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: all 0.2s;
+    }
+    .plano-cta-outline {
+      border: 1px solid rgba(244,120,32,0.4);
+      color: var(--orange);
+    }
+    .plano-cta-outline:hover { background: var(--orange-glow); }
+    .plano-cta-filled { background: var(--orange); color: #fff; }
+    .plano-cta-filled:hover {
+      background: var(--orange-dim);
+      box-shadow: 0 6px 22px rgba(244,120,32,0.4);
+    }
+
+    /* ── LOCALIZAÇÃO ── */
+    #localizacao { background: var(--bg2); }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2px;
+    }
+    .info-card {
+      background: var(--bg3);
+      padding: 36px 32px;
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+    }
+    .info-icon {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: var(--orange-glow);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .info-icon i { color: var(--orange); font-size: 1.15rem; }
+    .info-label {
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 8px;
+    }
+    .info-value {
+      font-size: 0.9rem;
+      color: var(--white);
+      line-height: 1.65;
+    }
+    .info-value a { color: var(--white); text-decoration: none; }
+    .info-value a:hover { color: var(--orange); }
+
+    .horarios-list {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 4px 16px;
+      font-size: 0.83rem;
+    }
+    .horarios-list .dia { color: var(--muted); }
+    .horarios-list .hora { color: var(--white); font-weight: 500; }
+
+    .stars-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .stars-row .stars { color: #F5A623; font-size: 0.95rem; }
+    .stars-row .rating { font-weight: 700; font-size: 0.88rem; }
+    .stars-row .count { font-size: 0.76rem; color: var(--muted); }
+
+    /* ── CTA FINAL ── */
+    #cta-final {
+      background: var(--blue);
+      text-align: center;
+      padding: 110px 5%;
+      position: relative;
+      overflow: hidden;
+    }
+    #cta-final::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -10%;
+      width: 120%;
+      height: 200%;
+      background: radial-gradient(ellipse at 50% 50%, rgba(244,120,32,0.12) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    /* decorative large circle */
+    #cta-final::after {
+      content: '';
+      position: absolute;
+      right: -120px;
+      bottom: -120px;
+      width: 500px; height: 500px;
+      border: 1.5px solid rgba(244,120,32,0.15);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    #cta-final .sec-eyebrow { justify-content: center; }
+    #cta-final h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.4rem, 6vw, 5rem);
+      letter-spacing: 0.03em;
+      line-height: 1;
+      margin-bottom: 16px;
+    }
+    #cta-final h2 span { color: var(--orange); }
+    #cta-final p {
+      font-size: 0.97rem;
+      color: rgba(245,247,250,0.65);
+      max-width: 400px;
+      margin: 0 auto 42px;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #050C16;
+      border-top: 1px solid var(--border-b);
+      padding: 40px 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .footer-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.25rem;
+      letter-spacing: 0.08em;
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .footer-logo .fl1 { color: var(--orange); }
+    .footer-logo .fl2 { color: var(--white); }
+
+    .footer-links { display: flex; gap: 22px; flex-wrap: wrap; }
+    .footer-links a {
+      font-size: 0.76rem;
+      color: var(--muted);
+      text-decoration: none;
+      letter-spacing: 0.06em;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--orange); }
+    .footer-copy {
+      font-size: 0.7rem;
+      color: rgba(122,144,170,0.45);
+      letter-spacing: 0.06em;
+    }
+
+    /* ── WATERMARK PRÉVIA ── */
+    .preview-bar {
+      position: fixed;
+      top: 68px;
+      left: 0; right: 0;
+      z-index: 200;
+      background: linear-gradient(90deg, var(--orange) 0%, #d4600a 100%);
+      color: #fff;
+      text-align: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 8px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .preview-bar i { font-size: 1rem; }
+
+    .preview-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 99;
+      pointer-events: none;
+      background: repeating-diagonal-gradient;
+      overflow: hidden;
+    }
+    .preview-overlay::before {
+      content: 'PRÉVIA';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(-35deg);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(5rem, 18vw, 14rem);
+      letter-spacing: 0.2em;
+      color: rgba(244,120,32,0.055);
+      white-space: nowrap;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    /* Push content down to account for preview bar */
+    body { padding-top: 36px; }
+
+    /* ── REVEAL ANIMATION ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ── MOBILE ── */
+    @media (max-width: 768px) {
+      .stats-inner { grid-template-columns: 1fr; }
+      .stat-item + .stat-item { border-left: none; border-top: 1px solid var(--border-b); }
+      .modal-grid { grid-template-columns: 1fr; }
+      .planos-grid { grid-template-columns: 1fr; }
+      .info-grid { grid-template-columns: 1fr; }
+      footer { flex-direction: column; text-align: center; }
+      .footer-links { justify-content: center; }
+      .hero-court { display: none; }
+      .hero-deco-inner { display: none; }
+      #hero::after { display: none; }
+    }
+    @media (max-width: 480px) {
+      nav { padding: 0 4%; }
+      .hero-actions { flex-direction: column; }
+      .btn-primary, .btn-outline { justify-content: center; }
+      section { padding: 64px 4%; }
+      #stats { padding: 0 4%; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══ PREVIEW BAR ═══ -->
+<div class="preview-bar">
+  <i class="ti ti-eye"></i>
+  Prévia — site em desenvolvimento · Aprovação pendente
+  <i class="ti ti-eye"></i>
+</div>
+<div class="preview-overlay"></div>
+
+<!-- ═══ NAV ═══ -->
+<nav>
+  <a href="#" class="nav-logo">
+    <!-- Logo mark: blue circle + orange ball (brand icon) -->
+    <svg class="logo-mark" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="20" cy="20" r="19" fill="#1B3F82"/>
+      <circle cx="20" cy="24" r="10" fill="#F47820"/>
+      <path d="M20 6 C20 6 8 12 8 22 C8 28 13 32 20 32" fill="#1B3F82"/>
+    </svg>
+    <div class="logo-text">
+      <span class="l1">Souza</span>
+      <span class="l2">Racquet Club</span>
+    </div>
+  </a>
+  <a href="https://wa.me/5543999598948" target="_blank" class="nav-cta">
+    <i class="ti ti-brand-whatsapp"></i> Agendar Aula
+  </a>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section id="hero">
+  <div class="hero-deco-inner"></div>
+  <svg class="hero-court" viewBox="0 0 500 380" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect x="2" y="2" width="496" height="376" stroke="white" stroke-width="2"/>
+    <line x1="250" y1="2" x2="250" y2="378" stroke="white" stroke-width="1.5"/>
+    <rect x="60" y="2" width="380" height="376" stroke="white" stroke-width="1.5"/>
+    <line x1="60" y1="126" x2="440" y2="126" stroke="white" stroke-width="1"/>
+    <line x1="60" y1="252" x2="440" y2="252" stroke="white" stroke-width="1"/>
+    <circle cx="250" cy="190" r="38" stroke="white" stroke-width="1.5"/>
+    <line x1="2" y1="190" x2="60" y2="190" stroke="white" stroke-width="1"/>
+    <line x1="440" y1="190" x2="498" y2="190" stroke="white" stroke-width="1"/>
+  </svg>
+
+  <div class="hero-eyebrow">Arapongas · Paraná · 30 anos de história</div>
+  <h1>
+    Tradição que<br>
+    eleva seu <em>jogo</em>
+  </h1>
+  <p class="hero-sub">
+    Há mais de 30 anos formando atletas e apaixonados pelo tênis de campo e beach tennis em Arapongas. Venha fazer parte dessa história.
+  </p>
+  <div class="hero-actions">
+    <a href="https://wa.me/5543999598948" target="_blank" class="btn-primary">
+      <i class="ti ti-brand-whatsapp"></i> Quero conhecer
+    </a>
+    <a href="#modalidades" class="btn-outline">
+      <i class="ti ti-chevron-down"></i> Ver modalidades
+    </a>
+  </div>
+</section>
+
+<!-- ═══ STATS ═══ -->
+<div id="stats">
+  <div class="stats-inner reveal">
+    <div class="stat-item">
+      <div class="stat-number">30+</div>
+      <div class="stat-label">Anos de história</div>
+      <div class="stat-desc">Uma das arenas mais tradicionais do Paraná</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number"><!-- PREENCHER -->200+</div>
+      <div class="stat-label">Alunos ativos</div>
+      <div class="stat-desc">E a comunidade só cresce</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">4,8 ★</div>
+      <div class="stat-label">No Google</div>
+      <div class="stat-desc">64 avaliações de alunos reais</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ MODALIDADES ═══ -->
+<section id="modalidades">
+  <div class="sec-eyebrow">O que oferecemos</div>
+  <h2 class="sec-title reveal">Modalidades <span>disponíveis</span></h2>
+  <div class="modal-grid">
+    <div class="modal-card reveal">
+      <i class="ti ti-tennis modal-icon"></i>
+      <div class="modal-name">Tênis de Campo</div>
+      <p class="modal-desc">
+        O esporte mais elegante do mundo. Aulas para iniciantes, intermediários e avançados com professores federados e metodologia progressiva.
+      </p>
+      <div class="modal-bg-num">01</div>
+    </div>
+    <div class="modal-card reveal">
+      <i class="ti ti-beach modal-icon"></i>
+      <div class="modal-name">Beach Tennis</div>
+      <p class="modal-desc">
+        Diversão, técnica e adrenalina na areia. Um dos esportes que mais cresce no Brasil — venha fazer parte desse movimento em Arapongas.
+      </p>
+      <div class="modal-bg-num">02</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PLANOS ═══ -->
+<section id="planos">
+  <div class="sec-eyebrow">Invista no seu jogo</div>
+  <h2 class="sec-title reveal">Planos e <span>mensalidades</span></h2>
+  <div class="planos-grid">
+
+    <div class="plano-card reveal">
+      <div class="plano-name"><!-- PREENCHER -->Iniciante</div>
+      <p class="plano-desc">Ideal para quem está dando os primeiros passos no esporte.</p>
+      <div class="plano-price">
+        <span class="currency">R$</span>
+        <span class="amount">XXX</span><!-- PREENCHER -->
+        <span class="period">por mês</span>
+      </div>
+      <ul class="plano-features">
+        <li><i class="ti ti-check"></i> <!-- PREENCHER benefício --></li>
+        <li><i class="ti ti-check"></i> <!-- PREENCHER benefício --></li>
+        <li><i class="ti ti-check"></i> <!-- PREENCHER benefício --></li>
+      </ul>
+      <a href="https://wa.me/5543999598948" target="_blank" class="plano-cta plano-cta-outline">Quero esse plano</a>
+    </div>
+
+    <div class="plano-card destaque reveal">
+      <span class="plano-badge">⚡ Mais popular</span>
+      <div class="plano-name"><!-- PREENCHER -->Intermediário</div>
+      <p class="plano-desc">O favorito de quem quer evoluir rápido e jogar mais.</p>
+      <div class="plano-price">
+        <span class="currency">R$</span>
+        <span class="amount">XXX</span><!-- PREENCHER -->
+        <span class="period">por mês</span>
+      </div>
+      <ul class="plano-features">
+        <li><i class="ti ti-check"></i> <!-- PREENCHER benefício --></li>
+        <li><i class="ti ti-check"></i> <!-- PREENCHER benefício --></li>
+        <li><i class="ti ti-check"></i> <!-- PREENCHER benefício --></li>
+        <li><i class="ti ti-check"></i> <!-- PREENCHER benefício --></li>
+      </ul>
+      <a href="https://wa.me/5543999598948" target="_blank" class="plano-cta plano-cta-filled">Quero esse plano</a>
+    </div>
+
+    <div class="plano-card reveal">
+      <div class="plano-name"><!-- PREENCHER -->Avançado</div>
+      <p class="plano-desc">Para quem quer o máximo de quadra, evolução e estrutura.</p>
+      <div class="plano-price">
+        <span class="currency">R$</span>
+        <span class="amount">XXX</span><!-- PREENCHER -->
+        <span class="period">por mês</span>
+      </div>
+      <ul class="plano-features">
+        <li><i class="ti ti-check"></i> <!-- PREENCHER benefício --></li>
+        <li><i class="ti ti-check"></i> <!-- PREENCHER benefício --></li>
+        <li><i class="ti ti-check"></i> <!-- PREENCHER benefício --></li>
+        <li><i class="ti ti-check"></i> <!-- PREENCHER benefício --></li>
+        <li><i class="ti ti-check"></i> <!-- PREENCHER benefício --></li>
+      </ul>
+      <a href="https://wa.me/5543999598948" target="_blank" class="plano-cta plano-cta-outline">Quero esse plano</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══ LOCALIZAÇÃO ═══ -->
+<section id="localizacao">
+  <div class="sec-eyebrow">Onde nos encontrar</div>
+  <h2 class="sec-title reveal">Venha nos <span>visitar</span></h2>
+  <div class="info-grid reveal">
+
+    <div class="info-card">
+      <div class="info-icon"><i class="ti ti-map-pin"></i></div>
+      <div>
+        <div class="info-label">Endereço</div>
+        <div class="info-value">
+          R. Pavão, 1543 — Centro<br>
+          Arapongas — PR, 86708-556
+        </div>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <div class="info-icon"><i class="ti ti-clock"></i></div>
+      <div>
+        <div class="info-label">Horários de funcionamento</div>
+        <div class="info-value">
+          <div class="horarios-list">
+            <span class="dia">Seg a Sex</span><span class="hora">07:00 – 22:00</span>
+            <span class="dia">Sábado</span><span class="hora">08:00 – 21:00</span>
+            <span class="dia">Domingo</span><span class="hora">15:00 – 20:00</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <div class="info-icon"><i class="ti ti-brand-whatsapp"></i></div>
+      <div>
+        <div class="info-label">WhatsApp</div>
+        <div class="info-value">
+          <a href="https://wa.me/5543999598948" target="_blank">(43) 99959-8948</a><br>
+          <span style="font-size:0.76rem;color:var(--muted);">Agendamentos e informações</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <div class="info-icon"><i class="ti ti-brand-instagram"></i></div>
+      <div>
+        <div class="info-label">Instagram</div>
+        <div class="info-value">
+          <a href="https://instagram.com/souzaracquetclub" target="_blank">@souzaracquetclub</a>
+          <div class="stars-row">
+            <span class="stars">★★★★★</span>
+            <span class="rating">4,8</span>
+            <span class="count">· 64 avaliações no Google</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══ CTA FINAL ═══ -->
+<section id="cta-final">
+  <div class="sec-eyebrow" style="justify-content:center;">Dê o primeiro passo</div>
+  <h2 class="reveal">Seu jogo começa<br><span>aqui.</span></h2>
+  <p class="reveal">Entre em contato agora e agende uma aula experimental. Sem compromisso.</p>
+  <a href="https://wa.me/5543999598948?text=Olá! Vim pelo site e quero saber mais sobre o Souza Racquet Club." target="_blank" class="btn-primary reveal" style="display:inline-flex;justify-content:center;">
+    <i class="ti ti-brand-whatsapp"></i> Falar pelo WhatsApp
+  </a>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="footer-logo">
+    <span class="fl1">Souza</span>
+    <span class="fl2">Racquet Club</span>
+  </div>
+  <div class="footer-links">
+    <a href="#modalidades">Modalidades</a>
+    <a href="#planos">Planos</a>
+    <a href="#localizacao">Localização</a>
+    <a href="https://wa.me/5543999598948" target="_blank">WhatsApp</a>
+    <a href="https://instagram.com/souzaracquetclub" target="_blank">Instagram</a>
+  </div>
+  <div class="footer-copy">© 2025 Souza Racquet Club · Arapongas, PR</div>
+  <div class="footer-copy" style="width:100%;text-align:center;margin-top:12px;padding-top:12px;border-top:1px solid rgba(27,63,130,0.2);">
+    Site desenvolvido por <a href="https://wa.me/5543999598948" style="color:var(--orange);text-decoration:none;font-weight:600;">Hub 43</a> · Todos os direitos reservados
+  </div>
+</footer>
+
+<script>
+  const els = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
+    });
+  }, { threshold: 0.1 });
+  els.forEach(el => obs.observe(el));
+
+  document.querySelectorAll('.modal-grid, .planos-grid, .stats-inner').forEach(grid => {
+    grid.querySelectorAll('.reveal').forEach((el, i) => {
+      el.style.transitionDelay = `${i * 85}ms`;
+    });
+  });
+</script>
+</body>
+</html>
